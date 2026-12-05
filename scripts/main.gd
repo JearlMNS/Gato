@@ -1,0 +1,56 @@
+extends Node2D
+
+var locked_spirit = null
+var typed_count = 0
+const CLOSE_DISTANCE = 120
+
+
+func _input(event):
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.unicode == 0:
+			return
+		var letter = char(event.unicode).to_lower()
+		if locked_spirit != null and not is_instance_valid(locked_spirit):
+			locked_spirit = null
+		if locked_spirit == null:
+			try_lock_on(letter)
+		else:
+			check_letter(letter)
+
+
+func try_lock_on(letter):
+	var best = null
+	for spirit in get_tree().get_nodes_in_group("spirits"):
+		if spirit.word.begins_with(letter):
+			if best == null or spirit.position.x < best.position.x:
+				best = spirit
+	if best != null:
+		locked_spirit = best
+		typed_count = 1
+		print("locked onto: ", best.word)
+  
+
+func check_letter(letter):
+	var next_letter = locked_spirit.word[typed_count]
+	if letter == next_letter:
+		typed_count += 1
+		print("correct: ", typed_count, "/", locked_spirit.word.length())
+		if typed_count == locked_spirit.word.length():
+			finish_word()
+
+
+func finish_word():
+	var spirit = locked_spirit
+	locked_spirit = null
+	typed_count = 0
+
+	var lane = $Player.LANES.find(spirit.position.y)
+	$Player.go_to_lane(lane)
+
+	var gap = spirit.position.x - $Player.home_x
+	if gap < CLOSE_DISTANCE:
+		$Player.scratch(50)
+	else:
+		$Player.scratch(100)
+
+	spirit.defeat()

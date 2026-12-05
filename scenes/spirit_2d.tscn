@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bh7jo1slwl1m7"]
+
+[ext_resource type="Script" uid="uid://uopb5bhev4qt" path="res://scripts/spirit_2d.gd" id="1_8j7rd"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://assets/icon.svg" id="1_opd6d"]
+
+[node name="Spirit2D" type="Node2D" unique_id=540534815]
+script = ExtResource("1_8j7rd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=179914440]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_opd6d")
+
+[node name="Label" type="Label" parent="." unique_id=1976294651]
+offset_left = -21.0
+offset_top = -30.0
+offset_right = 24.0
+offset_bottom = -7.0
+text = "ready"

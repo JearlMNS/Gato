@@ -10,3 +10,5 @@ script = ExtResource("1_sugp2")
 position = Vector2(60, 135)
 
 [node name="SpawnTimer" type="Timer" parent="." unique_id=72151323]
+wait_time = 4.0
+autostart = true

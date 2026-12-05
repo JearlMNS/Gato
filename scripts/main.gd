@@ -19,6 +19,7 @@ var regen_delay = 1.0
 var words_to_clear = 15
 
 var health = 100.0
+var regen_timer = 0.0
 
 @onready var health_bar = $HealthBar
 
@@ -26,8 +27,7 @@ var health = 100.0
 func _input(event):
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_BACKSPACE:
-			health -= damage_per_spirit
-			update_health_bar()
+			take_damage()
 		if event.unicode == 0:
 			return
 		var letter = char(event.unicode).to_lower()
@@ -95,3 +95,15 @@ func _ready():
 
 func update_health_bar():
 	health_bar.value = health
+
+func take_damage():
+	health = max(health - damage_per_spirit, 0.0)
+	regen_timer = regen_delay
+	update_health_bar()
+
+func _process(delta):
+	if regen_timer > 0.0:
+		regen_timer -= delta
+	elif health < max_health:
+		health = min(health + regen_per_second * delta, max_health)
+		update_health_bar()

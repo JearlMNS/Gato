@@ -1,5 +1,6 @@
 extends Node2D
 
+
 var forest_words: Array[String] = ["moon", "rain", "leaf", "wind", "fern", "moss",
 	"dew", "owl", "bud", "sun", "star", "pond",
 	"cloud", "hill", "bird", "seed", "glow", "tree"]
@@ -85,6 +86,7 @@ func spawn_spirit():
 	var spirit = SPIRIT_SCENE.instantiate()
 	spirit.position = Vector2(SPAWN_X, LANES.pick_random())
 	add_child(spirit)
+	spirit.reached_cat.connect(_on_spirit_reached_cat)
 	spirit.set_word(forest_words.pick_random())
 
 func _ready():
@@ -107,3 +109,6 @@ func _process(delta):
 	elif health < max_health:
 		health = min(health + regen_per_second * delta, max_health)
 		update_health_bar()
+
+func _on_spirit_reached_cat():
+	take_damage()

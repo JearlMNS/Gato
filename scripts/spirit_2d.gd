@@ -1,7 +1,11 @@
 extends Node2D
 
+signal reached_cat
+
+const HIT_X = 60
+
 var word = ""
-var speed = 20.0
+var speed = 50.0
 
 
 func _ready():
@@ -13,11 +17,12 @@ func _ready():
 func set_word(new_word):
 	word = new_word
 	$Label.text = word
-
+	
 func _process(delta):
 	position.x -= speed * delta
-	if position.x < -40:
-		print("spirit deleted")
+	if position.x <= HIT_X:
+		reached_cat.emit()
+		remove_from_group("spirits")
 		queue_free()
 
 

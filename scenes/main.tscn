@@ -20,4 +20,11 @@ offset_right = 130.0
 offset_bottom = 37.0
 show_percentage = false
 
+[node name="MessageLabel" type="Label" parent="." unique_id=1716128905]
+offset_left = 170.0
+offset_top = 120.0
+offset_right = 210.0
+offset_bottom = 143.0
+horizontal_alignment = 1
+
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

@@ -14,18 +14,23 @@ var typed_count = 0
 const CLOSE_DISTANCE = 120
 
 var max_health = 100.0
-var damage_per_spirit = 10.0
+var damage_per_spirit = 15.0
 var regen_per_second = 3.0
 var regen_delay = 1.0
 var words_to_clear = 15
 
 var health = 100.0
 var regen_timer = 0.0
+var game_over = false
+
+@onready var message_label = $MessageLabel
 
 @onready var health_bar = $HealthBar
 
 
 func _input(event):
+	if game_over:
+		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_BACKSPACE:
 			take_damage()
@@ -99,11 +104,17 @@ func update_health_bar():
 	health_bar.value = health
 
 func take_damage():
+	if game_over:
+		return
 	health = max(health - damage_per_spirit, 0.0)
 	regen_timer = regen_delay
 	update_health_bar()
+	if health <= 0.0:
+		lose()
 
 func _process(delta):
+	if game_over:
+		return
 	if regen_timer > 0.0:
 		regen_timer -= delta
 	elif health < max_health:
@@ -112,3 +123,10 @@ func _process(delta):
 
 func _on_spirit_reached_cat():
 	take_damage()
+
+func lose():
+	game_over = true
+	$SpawnTimer.stop()
+	for spirit in get_tree().get_nodes_in_group("spirits"):
+		spirit.set_process(false)
+	message_label.text = "game over"

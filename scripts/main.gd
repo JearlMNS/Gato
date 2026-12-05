@@ -4,6 +4,10 @@ var forest_words: Array[String] = ["moon", "rain", "leaf", "wind", "fern", "moss
 	"dew", "owl", "bud", "sun", "star", "pond",
 	"cloud", "hill", "bird", "seed", "glow", "tree"]
 
+const SPIRIT_SCENE = preload("res://scenes/spirit_2d.tscn")
+const LANES = [90, 135, 180]
+const SPAWN_X = 300
+
 var locked_spirit = null
 var typed_count = 0
 const CLOSE_DISTANCE = 120
@@ -58,3 +62,14 @@ func finish_word():
 		$Player.scratch(100)
 
 	spirit.defeat()
+
+
+
+func _on_spawn_timer_timeout():
+	spawn_spirit()
+
+func spawn_spirit():
+	var spirit = SPIRIT_SCENE.instantiate()
+	spirit.position = Vector2(SPAWN_X, LANES.pick_random())
+	add_child(spirit)
+	spirit.set_word(forest_words.pick_random())

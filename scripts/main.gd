@@ -14,14 +14,15 @@ var typed_count = 0
 const CLOSE_DISTANCE = 120
 
 var max_health = 100.0
-var damage_per_spirit = 15.0
-var regen_per_second = 3.0
-var regen_delay = 1.0
-var words_to_clear = 15
+var damage_per_spirit = 10.0
+var regen_per_second = 2.0
+var regen_delay = 3.0
+var words_to_clear = 3
 
 var health = 100.0
 var regen_timer = 0.0
 var game_over = false
+var words_finished = 0
 
 @onready var message_label = $MessageLabel
 
@@ -30,10 +31,10 @@ var game_over = false
 
 func _input(event):
 	if game_over:
+		if event is InputEventKey and event.pressed and event.keycode == KEY_ENTER:
+			get_tree().reload_current_scene()
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_BACKSPACE:
-			take_damage()
 		if event.unicode == 0:
 			return
 		var letter = char(event.unicode).to_lower()
@@ -81,6 +82,10 @@ func finish_word():
 		$Player.scratch(100)
 
 	spirit.defeat()
+	words_finished += 1
+	print("words finished: ", words_finished, "/", words_to_clear)
+	if words_finished >= words_to_clear:
+		win()
 
 
 
@@ -129,4 +134,11 @@ func lose():
 	$SpawnTimer.stop()
 	for spirit in get_tree().get_nodes_in_group("spirits"):
 		spirit.set_process(false)
-	message_label.text = "game over"
+		message_label.text = "game over - press Enter"
+
+func win():
+	game_over = true
+	$SpawnTimer.stop()
+	for spirit in get_tree().get_nodes_in_group("spirits"):
+		spirit.defeat()
+		message_label.text = "level clear - press Enter"

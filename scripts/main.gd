@@ -12,6 +12,16 @@ var locked_spirit = null
 var typed_count = 0
 const CLOSE_DISTANCE = 120
 
+var max_health = 100.0
+var damage_per_spirit = 10.0
+var regen_per_second = 3.0
+var regen_delay = 1.0
+var words_to_clear = 15
+
+var health = 100.0
+
+@onready var health_bar = $HealthBar
+
 
 func _input(event):
 	if event is InputEventKey and event.pressed and not event.echo:

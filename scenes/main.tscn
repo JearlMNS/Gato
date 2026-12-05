@@ -13,4 +13,11 @@ position = Vector2(60, 135)
 wait_time = 4.0
 autostart = true
 
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=950911562]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 130.0
+offset_bottom = 37.0
+show_percentage = false
+
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

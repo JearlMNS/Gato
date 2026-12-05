@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://scenes/player.tscn" id="1_o5qli"]
 [ext_resource type="Script" uid="uid://bawuuhsi6whnv" path="res://scripts/main.gd" id="1_sugp2"]
-[ext_resource type="PackedScene" uid="uid://bh7jo1slwl1m7" path="res://scenes/spirit_2d.tscn" id="2_0wfyh"]
 
 [node name="Main" type="Node2D" unique_id=1358013213]
 script = ExtResource("1_sugp2")
@@ -10,20 +9,4 @@ script = ExtResource("1_sugp2")
 [node name="Player" parent="." unique_id=1070934437 instance=ExtResource("1_o5qli")]
 position = Vector2(60, 135)
 
-[node name="Spirit2D" parent="." unique_id=540534815 instance=ExtResource("2_0wfyh")]
-position = Vector2(400, 90)
-
-[node name="Spirit2D2" parent="." unique_id=49332899 instance=ExtResource("2_0wfyh")]
-position = Vector2(430, 135)
-
-[node name="Label" parent="Spirit2D2" index="1" unique_id=1976294651]
-text = "alone"
-
-[node name="Spirit2D3" parent="." unique_id=2090670146 instance=ExtResource("2_0wfyh")]
-position = Vector2(460, 180)
-
-[node name="Label" parent="Spirit2D3" index="1" unique_id=1976294651]
-text = "land"
-
-[editable path="Spirit2D2"]
-[editable path="Spirit2D3"]
+[node name="SpawnTimer" type="Timer" parent="." unique_id=72151323]

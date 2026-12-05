@@ -1,5 +1,9 @@
 extends Node2D
 
+var forest_words: Array[String] = ["moon", "rain", "leaf", "wind", "fern", "moss",
+	"dew", "owl", "bud", "sun", "star", "pond",
+	"cloud", "hill", "bird", "seed", "glow", "tree"]
+
 var locked_spirit = null
 var typed_count = 0
 const CLOSE_DISTANCE = 120

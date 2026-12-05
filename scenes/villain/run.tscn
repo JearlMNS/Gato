@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://epa10batlyws"]
+
+[ext_resource type="Texture2D" uid="uid://b22nd66qatkus" path="res://assets/villain/running.png" id="1_ifxqc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f5adr"]
+atlas = ExtResource("1_ifxqc")
+region = Rect2(886, 0, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cudst"]
+atlas = ExtResource("1_ifxqc")
+region = Rect2(443, 0, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bohtb"]
+atlas = ExtResource("1_ifxqc")
+region = Rect2(886, 443, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d3iye"]
+atlas = ExtResource("1_ifxqc")
+region = Rect2(0, 443, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hd4vg"]
+atlas = ExtResource("1_ifxqc")
+region = Rect2(0, 0, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v222h"]
+atlas = ExtResource("1_ifxqc")
+region = Rect2(1329, 443, 443, 443)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ot5tp"]
+atlas = ExtResource("1_ifxqc")
+region = Rect2(443, 443, 443, 443)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lfkbx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f5adr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cudst")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bohtb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d3iye")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hd4vg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v222h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ot5tp")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lfkbx"]
+radius = 36.649414
+height = 267.58905
+
+[node name="run" type="CharacterBody2D" unique_id=2010667991]
+position = Vector2(251, 134)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=737626417]
+position = Vector2(2.0000057, 3)
+scale = Vector2(0.27285555, 0.32138824)
+sprite_frames = SubResource("SpriteFrames_lfkbx")
+autoplay = "default"
+frame_progress = 0.76583415
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1289029024]
+position = Vector2(-1.9999998, 12)
+scale = Vector2(0.27285555, 0.32138824)
+shape = SubResource("CapsuleShape2D_lfkbx")

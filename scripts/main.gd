@@ -6,7 +6,7 @@ var forest_words: Array[String] = ["moon", "rain", "leaf", "wind", "fern", "moss
 
 const SPIRIT_SCENE = preload("res://scenes/spirit_2d.tscn")
 const LANES = [90, 135, 180]
-const SPAWN_X = 300
+const SPAWN_X = 400
 
 var locked_spirit = null
 var typed_count = 0

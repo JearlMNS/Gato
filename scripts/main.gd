@@ -25,6 +25,9 @@ var health = 100.0
 
 func _input(event):
 	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_BACKSPACE:
+			health -= damage_per_spirit
+			update_health_bar()
 		if event.unicode == 0:
 			return
 		var letter = char(event.unicode).to_lower()
@@ -83,3 +86,12 @@ func spawn_spirit():
 	spirit.position = Vector2(SPAWN_X, LANES.pick_random())
 	add_child(spirit)
 	spirit.set_word(forest_words.pick_random())
+
+func _ready():
+	health = max_health
+	health_bar.max_value = max_health
+	update_health_bar()
+
+
+func update_health_bar():
+	health_bar.value = health

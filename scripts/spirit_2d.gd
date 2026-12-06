@@ -5,7 +5,7 @@ signal reached_cat
 const HIT_X = 60
 
 var word = ""
-var speed = 50.0
+var speed = 20.0
 
 
 func _ready():

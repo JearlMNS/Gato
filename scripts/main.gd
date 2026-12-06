@@ -82,7 +82,10 @@ func finish_word():
 	spirit.set_process(false)
 
 	var distance = max(spirit.position.x - $Player.home_x - CONTACT_GAP, 0.0)
-	$Player.scratch(distance, spirit.defeat)
+	$Player.pounce(distance, spirit.defeat)
+	var attacks = [$Player.scratch, $Player.pounce]
+	var attack = attacks.pick_random()
+	attack.call(distance, spirit.defeat)
 
 
 
